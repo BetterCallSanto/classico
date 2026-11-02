@@ -1,0 +1,250 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --safe-area-top: env(safe-area-inset-top, 0px);
+    --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  html, body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    background-color: #000000;
+    color: #FFFFFF;
+    scrollbar-width: none; /* Hide default browser scrollbar on Firefox */
+    -ms-overflow-style: none; /* Hide on IE and Edge */
+    overflow-x: hidden;
+  }
+}
+
+/* Hide default browser scrollbars for html and body (Chrome, Safari, Edge) */
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* Hide scrollbars utility for ultra-clean mobile aesthetic */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle, sleek dark scrollbar for any inner containers that require scrolling */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #27272A transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #27272A;
+  border-radius: 9999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: #3F3F46;
+}
+
+/* Card aesthetics identical to reference images */
+.vyaya-card {
+  background-color: #131315;
+  border-radius: 24px;
+}
+
+.vyaya-card-item {
+  background-color: #1C1C1F;
+  border-radius: 16px;
+}
+
+.vyaya-section-header {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #71717A;
+}
+
+/* Pill active vs inactive */
+.pill-active {
+  background-color: #FFFFFF;
+  color: #000000;
+  font-weight: 700;
+}
+
+.pill-inactive {
+  background-color: #1C1C1F;
+  color: #8E8E93;
+  font-weight: 500;
+}
+
+.pill-inactive:hover {
+  background-color: #26262B;
+  color: #FFFFFF;
+}
+
+/* White CTA Button */
+.btn-white {
+  background-color: #FFFFFF;
+  color: #000000;
+  font-weight: 700;
+  border-radius: 9999px;
+  transition: all 0.15s ease;
+}
+.btn-white:hover {
+  background-color: #F4F4F5;
+  transform: translateY(-1px);
+}
+.btn-white:active {
+  transform: scale(0.98);
+}
+
+/* Dark Circular Button */
+.btn-circle-dark {
+  background-color: #1A1A1E;
+  color: #FFFFFF;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+.btn-circle-dark:hover {
+  background-color: #242429;
+}
+
+/* Bottom safe padding for mobile navigation */
+.pb-safe-bottom {
+  padding-bottom: calc(5.5rem + var(--safe-area-bottom));
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes floatSmooth {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes shimmerWave {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 10px rgba(255, 255, 255, 0.05); }
+  50% { box-shadow: 0 0 20px rgba(255, 255, 255, 0.15); }
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.9); opacity: 0; }
+  70% { transform: scale(1.04); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.animate-shake {
+  animation: shake 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.animate-slideUp {
+  animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-float {
+  animation: floatSmooth 3.2s ease-in-out infinite;
+}
+
+@keyframes scaleUp {
+  0% { transform: scale(0.92); opacity: 0; }
+  70% { transform: scale(1.02); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-8px) translateX(-50%); opacity: 0; }
+  to { transform: translateY(0) translateX(-50%); opacity: 1; }
+}
+
+.animate-scaleUp {
+  animation: scaleUp 0.22s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+
+.animate-slideDown {
+  animation: slideDown 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-popIn {
+  animation: popIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+
+/* Dark Shimmer Skeleton Loading */
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    #131315 25%,
+    #1E1E22 50%,
+    #131315 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmerWave 1.8s infinite;
+}
+
+/* Premium Card Hover Lift */
+.card-hover-lift {
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), 
+              border-color 0.24s cubic-bezier(0.16, 1, 0.3, 1), 
+              box-shadow 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.card-hover-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+.card-hover-lift:active {
+  transform: translateY(0) scale(0.99);
+}
+
+/* Interactive Button Tactile Bounce */
+.btn-tactile {
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 0.18s ease,
+              border-color 0.18s ease,
+              box-shadow 0.18s ease;
+}
+.btn-tactile:hover {
+  transform: translateY(-1.5px);
+}
+.btn-tactile:active {
+  transform: translateY(0.5px) scale(0.96);
+}
