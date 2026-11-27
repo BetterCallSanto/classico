@@ -29,3 +29,4 @@ jobs:
         env:
           VITE_INSFORGE_BASE_URL: ${{ secrets.VITE_INSFORGE_BASE_URL || 'https://8vtxixz6.ap-southeast.insforge.app' }}
           VITE_INSFORGE_ANON_KEY: ${{ secrets.VITE_INSFORGE_ANON_KEY || 'anon_ec0efcd06be7df12285366e32bc39d9747ee94eb80c9e6a6369d461fbc1d119c' }}
+
