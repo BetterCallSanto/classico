@@ -74,6 +74,9 @@ export default function AuthModal({
       try {
         const { data, error } = await signInWithPassword(cleanEmail, password);
         if (data?.user) {
+          // Persist session for 7 days
+          const sessionUser = { ...data.user, savedAt: Date.now() };
+          localStorage.setItem('classico_session_v2', JSON.stringify(sessionUser));
           onAuthSuccess(data.user);
           if (onClose) onClose();
           return;
@@ -93,8 +96,11 @@ export default function AuthModal({
           id: '00000000-0000-4000-8000-000000000001',
           email: AUTHORIZED_ADMIN_EMAIL,
           name: localStorage.getItem('classico_user_name') || 'Santo',
-          avatar_url: localStorage.getItem('classico_user_avatar') || '/trainers/sharath.png'
+          avatar_url: localStorage.getItem('classico_user_avatar') || '/trainers/sharath.png',
+          savedAt: Date.now()
         };
+        // Persist for 7 days
+        localStorage.setItem('classico_session_v2', JSON.stringify(localUser));
         localStorage.setItem('classico_fallback_session', JSON.stringify(localUser));
         onAuthSuccess(localUser);
         if (onClose) onClose();

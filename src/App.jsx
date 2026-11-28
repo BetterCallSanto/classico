@@ -136,32 +136,66 @@ export default function App() {
       setTopics(topicsData);
       setJourneysMap(jMap || {});
 
+      // 7-day persistent session key
+      const SESSION_KEY = 'classico_session_v2';
+      const SESSION_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
+
+      // Helper: load a valid persisted session (not expired, correct email)
+      const loadPersistedSession = () => {
+        try {
+          const stored = localStorage.getItem(SESSION_KEY);
+          if (!stored) return null;
+          const parsed = JSON.parse(stored);
+          if (parsed?.email?.toLowerCase() !== 'santhoshthiruganasekaran@gmail.com') return null;
+          if (Date.now() - (parsed.savedAt || 0) > SESSION_MAX_AGE_MS) {
+            localStorage.removeItem(SESSION_KEY);
+            return null;
+          }
+          return parsed;
+        } catch (e) {
+          return null;
+        }
+      };
+
       // Dedicated single-user security restriction
       if (currentUser?.email) {
         const cleanEmail = currentUser.email.toLowerCase();
         if (cleanEmail !== 'santhoshthiruganasekaran@gmail.com') {
           await signOut();
+          localStorage.removeItem(SESSION_KEY);
           localStorage.removeItem('classico_fallback_session');
           setUser(null);
           showToast(`Access Denied: Account ${currentUser.email} is not authorized.`, 'error');
         } else {
+          // Persist live InsForge/Supabase session for 7 days
+          const sessionToSave = { ...currentUser, savedAt: Date.now() };
+          localStorage.setItem(SESSION_KEY, JSON.stringify(sessionToSave));
           setUser(currentUser);
         }
       } else {
-        const stored = localStorage.getItem('classico_fallback_session');
-        if (stored) {
-          try {
-            const parsed = JSON.parse(stored);
-            if (parsed?.email?.toLowerCase() === 'santhoshthiruganasekaran@gmail.com') {
-              setUser(parsed);
-            } else {
+        // Try the new 7-day persistent session first
+        const persisted = loadPersistedSession();
+        if (persisted) {
+          setUser(persisted);
+        } else {
+          // Legacy fallback session support
+          const legacyStored = localStorage.getItem('classico_fallback_session');
+          if (legacyStored) {
+            try {
+              const parsed = JSON.parse(legacyStored);
+              if (parsed?.email?.toLowerCase() === 'santhoshthiruganasekaran@gmail.com') {
+                // Migrate to new session format
+                localStorage.setItem(SESSION_KEY, JSON.stringify({ ...parsed, savedAt: Date.now() }));
+                setUser(parsed);
+              } else {
+                setUser(null);
+              }
+            } catch (e) {
               setUser(null);
             }
-          } catch (e) {
+          } else {
             setUser(null);
           }
-        } else {
-          setUser(null);
         }
       }
 
@@ -555,6 +589,7 @@ export default function App() {
     } catch (e) {
       console.warn('Sign out error:', e);
     }
+    localStorage.removeItem('classico_session_v2');
     localStorage.removeItem('classico_fallback_session');
     setUser(null);
     showToast('Signed out of Classico');
@@ -598,10 +633,13 @@ export default function App() {
           onAuthSuccess={(u) => {
             if (u?.email?.toLowerCase() !== 'santhoshthiruganasekaran@gmail.com') {
               signOut();
+              localStorage.removeItem('classico_session_v2');
               localStorage.removeItem('classico_fallback_session');
               setUser(null);
               showToast('Access Denied: Only santhoshthiruganasekaran@gmail.com is permitted.', 'error');
             } else {
+              // Persist session for 7 days
+              localStorage.setItem('classico_session_v2', JSON.stringify({ ...u, savedAt: Date.now() }));
               setUser(u);
               showToast('Welcome back, Santo');
             }
