@@ -49,5 +49,6 @@ async def root():
     }
 
 @app.get("/health")
+@app.get(f"{settings.API_V1_PREFIX}/health")
 async def health_check():
     return {"status": "ok", "environment": settings.ENVIRONMENT}
